@@ -1,8 +1,11 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-    <module name="MageMaclean_OfflinePaymentsControl" setup_version="1.0.0">
-        <sequence>           
-            <module name="MageMaclean_Core" />  
+    <module name="MageMaclean_OfflinePaymentsControl">
+        <sequence>
+            <module name="MageMaclean_Core"/>
+            <module name="Magento_OfflinePayments"/>
+            <module name="Magento_Payment"/>
+            <module name="Magento_Multishipping"/>
         </sequence>
     </module>
 </config>

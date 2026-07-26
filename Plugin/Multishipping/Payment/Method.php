@@ -1,23 +1,28 @@
 <?php
+declare(strict_types=1);
+
 namespace MageMaclean\OfflinePaymentsControl\Plugin\Multishipping\Payment;
 
 use MageMaclean\OfflinePaymentsControl\Helper\Data as Helper;
+use Magento\Store\Model\StoreManagerInterface;
 
-class Method {
-    protected $_helper;
-
+class Method
+{
     public function __construct(
-        Helper $helper
+        private readonly Helper $helper,
+        private readonly StoreManagerInterface $storeManager
     ) {
-        $this->_helper = $helper;
     }
 
-    public function aroundIsSatisfiedBy($subject, callable $proceed, ...$args)
+    public function aroundIsSatisfiedBy($subject, callable $proceed, ...$args): bool
     {
-        if(!$this->_helper->getCanUseMethod('checkout', $args[0])) {
+        $paymentMethodCode = (string) ($args[0] ?? '');
+        $storeId = (int) $this->storeManager->getStore()->getId();
+
+        if (!$this->helper->getCanUseMethod('checkout', $paymentMethodCode, $storeId)) {
             return false;
         }
 
-        return $proceed(...$args);
+        return (bool) $proceed(...$args);
     }
 }

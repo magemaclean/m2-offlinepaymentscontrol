@@ -7,7 +7,7 @@
             module="MageMaclean_OfflinePaymentsControl" 
             sortOrder="90" 
             parent="MageMaclean_Core::magemaclean" 
-            resource="MageMaclean_OfflinePaymentsControl::configuration" />
+            resource="MageMaclean_OfflinePaymentsControl::offlinepaymentscontrol" />
 
         <add id="MageMaclean_OfflinePaymentsControl::configuration" 
             title="Configuration" 

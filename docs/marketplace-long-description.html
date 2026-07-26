@@ -1,0 +1,20 @@
+<p>Magento Open Source and Adobe Commerce include four offline payment methods&mdash;Check / Money Order, Bank Transfer, Cash On Delivery, and Purchase Order&mdash;but core configuration only lets you enable or disable each method globally. Offline Payment Methods Control by MageMaclean adds fine-grained control: hide specific offline methods on storefront checkout (including multishipping), hide them when staff create orders in the Admin, and choose which invoice actions (authorize, capture, partial capture, refund, partial refund, and void) are available per method. All settings live under <strong>Stores &rarr; Configuration &rarr; MageMaclean &rarr; Offline Payments Control</strong>, with a shortcut from <strong>MageMaclean &rarr; Offline Payments Control &rarr; Configuration</strong>. Website-scoped multiselect fields make it easy to tailor B2B phone-order workflows, regional payment policies, and invoice operations without custom code or theme changes.</p>
+
+<h2>Key features</h2>
+<ul>
+<li>Disable check/money order, bank transfer, cash on delivery, and purchase order on frontend checkout</li>
+<li>Separate disable list for Admin order creation</li>
+<li>Multishipping checkout respects frontend disable rules</li>
+<li>Per-method invoice capability toggles (authorize, capture, partial capture, refund, partial refund, void)</li>
+<li>Website-scoped configuration with MageMaclean admin menu shortcut</li>
+</ul>
+
+<h2>What changes on your site</h2>
+<ul>
+<li>Admin: new MageMaclean &rarr; Offline Payments Control configuration section</li>
+<li>Storefront checkout: selected offline methods no longer appear as payment options</li>
+<li>Admin orders: selected offline methods hidden during order creation</li>
+<li>Invoices and credit memos: invoice actions follow per-method capability settings</li>
+</ul>
+
+<p>Requires the free MageMaclean Core module (<code>magemaclean/m2-core</code>), installed automatically when you use Composer.</p>

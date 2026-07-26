@@ -1,20 +1,23 @@
 <?php
+declare(strict_types=1);
+
 namespace MageMaclean\OfflinePaymentsControl\Model\Config\Source\Payment;
 
 use MageMaclean\OfflinePaymentsControl\Helper\Data as Helper;
+use Magento\Framework\Data\OptionSourceInterface;
 
-class Methods implements \Magento\Framework\Option\ArrayInterface
+class Methods implements OptionSourceInterface
 {
-    protected $_helper;
-
     public function __construct(
-        Helper $helper
+        private readonly Helper $helper
     ) {
-        $this->_helper = $helper;
     }
 
-    public function toOptionArray()
+    /**
+     * @return array<int, array{label: string, value: string}>
+     */
+    public function toOptionArray(): array
     {
-        return $this->_helper->getPaymentMethodOptions();
+        return $this->helper->getPaymentMethodOptions();
     }
 }

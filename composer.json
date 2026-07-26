@@ -1,29 +1,33 @@
 {
-    "name": "magemaclean/m2-offlinepaymentscontrol",
-    "description": "Magento 2 offline payments control extension",
-    "require": {
-      "magemaclean/m2-core": "^1.0.0"
-    },
+    "name": "magemaclean/mage2-offlinepaymentscontrol",
+    "description": "Magento 2 extension to control offline payment method availability and invoice capabilities",
     "type": "magento2-module",
-    "version": "1.0.4",
+    "version": "2.0.0",
     "license": [
         "OSL-3.0"
     ],
-    "minimum-stability": "dev",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "103.0.*||104.0.*",
+        "magemaclean/m2-core": "^1.0.5"
+    },
     "authors": [
-      {
-        "name": "MageMaclean",
-        "email": "support@magemaclean.com",
-        "homepage": "https://magemaclean.com",
-        "role": "Leader"
-      }
+        {
+            "name": "MageMaclean",
+            "email": "support@magemaclean.com",
+            "homepage": "https://magemaclean.com",
+            "role": "Leader"
+        }
     ],
     "autoload": {
-      "files": [
-        "registration.php"
-      ],
-      "psr-4": {
-        "MageMaclean\\OfflinePaymentsControl\\": ""
-      }
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageMaclean\\OfflinePaymentsControl\\": ""
+        }
+    },
+    "config": {
+        "sort-packages": true
     }
-  }
+}
